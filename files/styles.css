@@ -1,0 +1,445 @@
+/* Message styling */
+.message-container {
+    display: flex;
+    margin-bottom: 8px;
+    align-items: baseline;
+}
+
+.username {
+    font-weight: bold;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+/* Add to your style.css */
+.room-item {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: rgba(0, 15, 0, 0.3);
+    border: 1px solid #0f0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.room-item:hover {
+    background: rgba(0, 25, 0, 0.5);
+}
+
+.room-item.new-room {
+    animation: pulse-green 2s;
+    border: 1px solid #0f0;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.room-name {
+    font-weight: bold;
+    color: #0f0;
+}
+
+.room-id {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+.room-meta {
+    font-size: 0.8em;
+    color: #888;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 255, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); }
+}
+.room-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.room-item {
+    padding: 10px;
+    margin: 5px 0;
+    background: rgba(0, 20, 0, 0.3);
+    border: 1px solid #0f0;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.room-item:hover {
+    background: rgba(0, 30, 0, 0.5);
+}
+
+.room-item.new {
+    animation: highlight 2s;
+}
+
+@keyframes highlight {
+    0% { background: rgba(0, 255, 0, 0.3); }
+    100% { background: rgba(0, 20, 0, 0.3); }
+}
+
+.user-normal .username {
+    color: #0f0;
+}
+
+.user-root .username {
+    color: #f0f;
+}
+
+.user-super-root .username {
+    color: #ff4500;
+    text-shadow: 0 0 5px #ff4500;
+}
+
+.message-text {
+    color: #0f0;
+    word-wrap: break-word;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #0f0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .terminal-container {
+            width: 100%;
+            max-width: 900px;
+            height: 100vh;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #0f0;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #0f0;
+            font-size: 24px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #0f0;
+        }
+        
+        .platform-name {
+            color: #0f0;
+            font-weight: bold;
+            text-shadow: 0 0 5px #0f0;
+            font-size: 18px;
+        }
+        
+        .db-status {
+            position: absolute;
+            bottom: -25px;
+            right: 0;
+            font-size: 12px;
+            color: #0f0;
+        }
+        
+        .terminal {
+            background: rgba(0, 10, 0, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .terminal-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .output {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .output div {
+            margin-bottom: 5px;
+            word-wrap: break-word;
+        }
+        
+        .command-line {
+            display: flex;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #0f0;
+        }
+        
+        .prompt {
+            margin-right: 10px;
+            color: #0f0;
+            white-space: nowrap;
+        }
+        
+        .command-input {
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+            caret-color: #0f0;
+        }
+        
+        .system-msg {
+            color: #0ff;
+        }
+        
+        .user-msg {
+            color: #0f0;
+        }
+        
+        .mention {
+            color: #ff0;
+            font-weight: bold;
+        }
+        
+        .error-msg {
+            color: #f00;
+        }
+        
+        .success-msg {
+            color: #0f0;
+        }
+        
+        .warning-msg {
+            color: #ff0;
+        }
+        
+        .root-user {
+            color: #f0f;
+            font-weight: bold;
+        }
+        
+        .super-root {
+            color: #ff4500;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ff4500;
+        }
+        
+        .gui-form {
+            background: rgba(0, 15, 0, 0.9);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f0;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 10, 0, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 3px;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            box-shadow: 0 0 5px #0f0;
+        }
+        
+        .btn {
+            background: rgba(0, 20, 0, 0.9);
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: rgba(0, 30, 0, 1);
+            box-shadow: 0 0 10px #0f0;
+        }
+        
+        .session-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .session-option {
+            background: rgba(0, 10, 0, 0.8);
+            border: 1px solid #0f0;
+            border-radius: 3px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .session-option.selected {
+            background: rgba(0, 30, 0, 1);
+            box-shadow: 0 0 8px #0f0;
+        }
+        
+        .room-list {
+            margin-top: 15px;
+            border-top: 1px solid #0f0;
+            padding-top: 15px;
+        }
+        
+        .room-item {
+            padding: 8px;
+            border: 1px solid #0f0;
+            margin-bottom: 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .room-item:hover {
+            background: rgba(0, 20, 0, 0.5);
+        }
+        
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #0f0;
+        }
+        
+        .room-actions button {
+            margin-left: 10px;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: #0f0;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .db-info {
+            background: rgba(0, 20, 0, 0.7);
+            border: 1px solid #0f0;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .db-info h3 {
+            margin-bottom: 10px;
+            color: #0ff;
+        }
+        
+        .db-info code {
+            background: rgba(0, 10, 0, 0.8);
+            padding: 2px 5px;
+            border-radius: 3px;
+            display: inline-block;
+            margin: 3px 0;
+        }
+        
+        .log-download {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 20, 0, 0.9);
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            z-index: 100;
+        }
+        
+        .log-download:hover {
+            background: rgba(0, 30, 0, 1);
+            box-shadow: 0 0 10px #0f0;
+        }

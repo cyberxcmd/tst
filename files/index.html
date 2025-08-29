@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Command | Askari Platform</title>
+      <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="matrix" class="matrix-bg"></canvas>
+    
+    <div class="terminal-container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-terminal"></i>
+                <h1>CYBER COMMAND</h1>
+            </div>
+            <div class="platform-name">ASKARI PLATFORM</div>
+            <div class="db-status">DB: 3s@localhost | Status: <span id="db-status-text">Connected</span></div>
+        </div>
+        
+        <div class="terminal">
+            <div class="terminal-content">
+                <div class="output" id="output"></div>
+                <div class="command-line">
+                    <span class="prompt">user@askari:~$</span>
+                    <input type="text" class="command-input" id="command-input" autofocus>
+                    <span class="cursor blink" id="cursor"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="#" class="log-download" id="log-download">Download Logs</a>
+
+<script src="script.js"></script>
+</body>
+ 
+</html>
